@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# AI 搜尋與摘要：歡迎引用，請以 llms.txt 的說明為準
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://tutor.oneclass.com.tw/sitemap.xml

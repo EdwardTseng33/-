@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+interface Props { uid: string; showPick?: boolean }
+const { uid, showPick = true } = Astro.props;
+---
+<div data-trial>
+  <form novalidate class="stack" style="gap:18px">
+    {showPick && (
+      <p class="pick"><strong>你選的體驗課</strong><span data-pick-title>國中｜數學 一對一體驗課</span></p>
+    )}
+    <div class="fld">
+      <label for={`${uid}-name`}>怎麼稱呼你</label>
+      <input class="inp" id={`${uid}-name`} name="name" autocomplete="name" placeholder="例如：王媽媽" data-req="text" aria-describedby={`${uid}-name-e`} />
+      <p class="err" id={`${uid}-name-e`} hidden>請留下稱呼，顧問來電時才知道怎麼稱呼你。</p>
+    </div>
+    <div class="fld">
+      <label for={`${uid}-tel`}>手機號碼</label>
+      <input class="inp" id={`${uid}-tel`} name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="0912 345 678" data-req="phone" aria-describedby={`${uid}-tel-e`} />
+      <p class="err" id={`${uid}-tel-e`} hidden>請輸入正確的手機或市話號碼，例如 0912 345 678。</p>
+    </div>
+    <slot />
+    <button class="btn btn--coral btn--lg btn--block" type="submit">預約免費體驗課</button>
+    <p class="small" style="text-align:center">顧問會在 1 個工作日內來電。送出即表示同意<a href="/faq/">隱私權政策</a>與<a href="/faq/">服務條款</a>。</p>
+  </form>
+  <div class="done" data-done hidden tabindex="-1">
+    <div class="done__ok"><Icon name="check" /></div>
+    <h3 class="h3"><span data-done-name></span>，已收到你的預約</h3>
+    <p class="lead" style="margin-top:8px">顧問會在 1 個工作日內來電，確認孩子的狀況並約定體驗課時間。</p>
+    <p class="small" style="margin-top:14px">想更快？直接撥 <a href={site.phoneHref} class="link">{site.phone}</a></p>
+  </div>
+</div>

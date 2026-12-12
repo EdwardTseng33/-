@@ -1,0 +1,22 @@
+---
+// 見證卡堆：拖走最上面那張，或用箭頭換下一位家長。沒有 JS 時是一疊卡片，第一張可讀。
+import Icon from './Icon.astro';
+import { voices } from '../data/site';
+const monos = ['', 'mono--b', 'mono--g', 'mono--p', 'mono--c', 'mono--b'];
+---
+<div class="deck" data-deck tabindex="0" role="group" aria-roledescription="輪播" aria-label="家長見證，可用左右方向鍵切換">
+  <ul class="deck__stack">
+    {voices.map((v, i) => (
+      <li class="deck__card card">
+        <blockquote>「{v.text}」</blockquote>
+        <p class="who"><span class={`mono ${monos[i]}`}>{v.name[0]}</span><span>{v.name}<small>{v.tag}</small></span></p>
+      </li>
+    ))}
+  </ul>
+  <div class="deck__nav">
+    <button class="rb" type="button" data-deck-go="-1" aria-label="上一則"><Icon name="back" /></button>
+    <span><span data-deck-n>1</span> / {voices.length}</span>
+    <button class="rb" type="button" data-deck-go="1" aria-label="下一則"><Icon name="arrow" /></button>
+    <span class="small only-d">也可以直接把卡片拖走</span>
+  </div>
+</div>

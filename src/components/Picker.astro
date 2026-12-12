@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { picker } from '../data/site';
+import Mascot from './Mascot.astro';
+const mascots = [...new Set(picker.mascots)];
+---
+<div class="pk card" data-picker={JSON.stringify(picker)}>
+  <fieldset>
+    <legend><b>1</b>孩子現在</legend>
+    <div class="chips">
+      {picker.grades.map((g, i) => <button type="button" class="chip" data-g={i} aria-pressed={i === 2 ? 'true' : 'false'}>{g}</button>)}
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend><b>2</b>最想加強</legend>
+    <div class="chips">
+      {picker.subjects.map((s, i) => <button type="button" class="chip" data-s={i} aria-pressed={i === 2 ? 'true' : 'false'}>{s}</button>)}
+    </div>
+  </fieldset>
+  <div class="plan" aria-live="polite">
+    {mascots.map((m) => <span class="plan__m" data-plan-m={m} hidden={m !== picker.mascots[2]}><Mascot name={m as 'lumi'} w={m === 'search' || m === 'willow' ? 104 : 84} /></span>)}
+    <span class="stamp" aria-hidden="true">免費<br />體驗</span>
+    <p class="plan__k">我們會這樣帶</p>
+    <h3 class="plan__t"><span class="keep" data-plan-head>國中｜數學</span> <span class="keep">一對一體驗課</span></h3>
+    <ul>
+      <li><Icon name="check" /><span data-plan-g>{picker.gradeTips[2]}</span></li>
+      <li><Icon name="check" /><span data-plan-s>{picker.subjectTips[2]}</span></li>
+      <li><Icon name="check" /><span>課後把學習報告整理給家長</span></li>
+    </ul>
+  </div>
+  <slot />
+</div>

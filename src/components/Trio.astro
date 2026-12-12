@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import Scribble from './Scribble.astro';
+import { trio } from '../data/site';
+import Mascot from './Mascot.astro';
+interface Props { uid?: string }
+const { uid = 'trio' } = Astro.props;
+---
+<section class="sec sec--coral on-coral" id={`${uid}`}>
+  <div class="wrap trio" data-tabs data-auto="6000">
+    <div class="trio__l" data-rv>
+      <h2 class="h2">一堂課，<br />三位老師一起顧</h2>
+      <Scribble />
+      <p class="lead" style="margin-top:20px;max-width:26em">一般家教只有一位老師。在 OneClass，教學、跟進、規劃分給三個人，各自把一件事做好，家長不用自己盯進度。</p>
+      <div class="trio__tabs" role="tablist" aria-label="三位老師">
+        {trio.map((t, i) => (
+          <button class="trio__tab" role="tab" type="button" id={`${uid}-t${i}`} aria-controls={`${uid}-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            <span class="num">0{i + 1}</span>{t.role}｜{t.job}<small>{t.when}</small>
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="trio__card card" data-rv="120">
+      <div class="trio__rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      {trio.map((t, i) => (
+        <div class="trio__panel" role="tabpanel" id={`${uid}-p${i}`} aria-labelledby={`${uid}-t${i}`} hidden={i !== 0}>
+          <div class="trio__who"><span class="tag tag--ink">{t.role}</span><span class="small">{t.when}</span></div>
+          <h3>{t.title}</h3>
+          <p>{t.text}</p>
+          <ul class="checks">{t.points.map((p) => <li><Icon name="check" />{p}</li>)}</ul>
+          <div class="trio__foot">
+            <p class="trio__say">「{t.say}」</p>
+            <Mascot name={t.mascot as 'ryan'} w={[120, 124, 140][i]} class="trio__msc" />
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Head from '../components/Head.astro';
+import Pic from '../components/Pic.astro';
+import PageHead from '../components/PageHead.astro';
+import Book from '../components/Book.astro';
+import { voices } from '../data/site';
+
+const cats = ['全部', '國小', '國中', '海外'];
+const tone = ['hl', '', '', 'dk', '', ''];
+const monos = ['', 'mono--b', 'mono--g', 'mono--p', 'mono--c', 'mono--b'];
+// 示意案例：呈現「前後變化」的內容需求，數字與情境非真實個案。
+const cases = [
+  { who: '國一｜數學', before: '段考 58', after: '段考 81', span: '一學期', text: '卡在應用題列式。老師先帶他把題目講成自己的話，再列式。' },
+  { who: '小五｜國語', before: '作文 3 行', after: '完整 4 段', span: '12 堂', text: '從造句、段落開始，每堂課寫一小段，老師當場改給他看。' },
+  { who: '高二｜英文', before: '模考 9 級分', after: '模考 12 級分', span: '兩次模考', text: '顧問評估後先補文法弱單元，再拉閱讀速度。' },
+];
+---
+
+<Base
+  page="stories"
+  title="家長見證：線上一對一家教的真實回饋"
+  description="OneClass 真人 Live 家教的家長回饋：不用接送、看得到孩子的上課狀況、有輔導老師跟進。看國小、國中與海外家長怎麼說。"
+  crumbs={[{ name: '家長見證', href: '/stories/' }]}
+>
+  <PageHead
+    title="我們說的不算，<br>聽家長怎麼說"
+    lead="以下是家長留給我們的原話。他們提到最多的不是成績，是「終於知道孩子在學什麼」。"
+    crumbs={[{ name: '家長見證' }]}
+  >
+    <div class="ph__vis photo photo--ink" data-rv="120">
+      <Pic name="dadTablet" alt="爸爸陪孩子一起看平板上的課程" w={900} eager />
+    </div>
+  </PageHead>
+
+  <section class="sec" style="padding-top:clamp(40px,5vw,64px)" data-filter>
+    <div class="wrap">
+      <div class="fbar" data-rv>
+        <div class="chips" role="group" aria-label="依孩子的階段篩選">
+          {cats.map((c, i) => <button class="chip chip--sm" type="button" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+        </div>
+        <p class="small" aria-live="polite">顯示 <b data-filter-count>{voices.length}</b> 則</p>
+      </div>
+      <div class="wall">
+        {voices.map((v, i) => (
+          <figure class:list={['card card--s', tone[i]]} data-tags={v.stage}>
+            <blockquote>{tone[i] === 'hl' ? `「${v.short}」` : v.text}</blockquote>
+            {tone[i] === 'hl' && <p style="line-height:1.85">{v.text}</p>}
+            <figcaption class="who"><span class={`mono ${monos[i]}`}>{v.name[0]}</span><span>{v.name}<small>{v.tag}</small></span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="empty" data-filter-empty hidden>這個階段的見證還在整理中。</p>
+    </div>
+  </section>
+
+  <section class="sec sec--peach">
+    <div class="wrap">
+      <Head title="孩子的變化，<span class='keep'>長這個樣子</span>" lead="每個孩子的起點不同，我們看的是他自己前後的差別。">
+        <p class="small" style="margin-top:12px"><span class="tag tag--demo">示意案例</span>　以下數字為版型示意，上線前換成取得家長同意的真實個案。</p>
+      </Head>
+      <ul class="case">
+        {cases.map((c, i) => (
+          <li class="card card--s" data-rv={i * 100}>
+            <span class="tag tag--ink" style="align-self:flex-start">{c.who}</span>
+            <div class="case__arrow">
+              <span>開始時<b>{c.before}</b></span>
+              <Icon name="arrow" />
+              <span>{c.span}後<b>{c.after}</b></span>
+            </div>
+            <p>{c.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Book uid="stories" title="下一個故事，<br>從一堂體驗課開始" />
+</Base>

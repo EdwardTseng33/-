@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import TrialForm from './TrialForm.astro';
+import Mascot from './Mascot.astro';
+import { site } from '../data/site';
+interface Props { uid: string; id?: string; title?: string }
+const { uid, id = `book-${uid}`, title = '先上一堂，<br>看孩子的反應再決定' } = Astro.props;
+---
+<section class="sec sec--yellow" id={id} data-dock-hide>
+  <div class="wrap row" style="align-items:center">
+    <div style="flex:1 1 400px" data-rv>
+      <h2 class="h1"><Fragment set:html={title} /></h2>
+      <p class="lead" style="margin-top:22px;max-width:25em;color:var(--ink)">留下聯絡方式，我們送你一堂免費體驗課。孩子和你都覺得合適，再談後續。</p>
+      <div class="hero__cta" style="margin-top:28px">
+        <a class="btn" href={site.phoneHref}><Icon name="phone" />{site.phone}</a>
+        <a class="btn" href={site.lineUrl}><Icon name="chat" />LINE 問問題</a>
+      </div>
+      <Mascot name="ryan" w={128} class="book__msc only-d" />
+    </div>
+    <div class="card" style="flex:1 1 420px;padding:clamp(22px,3vw,36px);box-shadow:var(--sh-l)" data-rv="120">
+      <TrialForm uid={uid} />
+    </div>
+  </div>
+</section>

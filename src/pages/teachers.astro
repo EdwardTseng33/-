@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Head from '../components/Head.astro';
+import Pic from '../components/Pic.astro';
+import PageHead from '../components/PageHead.astro';
+import Mascot from '../components/Mascot.astro';
+import Book from '../components/Book.astro';
+import { gates } from '../data/site';
+import { teachers } from '../data/content';
+import type { ImgKey } from '../data/img';
+
+const cats = ['全部', '國小', '國中', '高中', '數學', '英語', '國語文', '自然', '社會'];
+---
+
+<Base
+  page="teachers"
+  title="老師：通過六關篩選的線上家教師資"
+  description="OneClass 的授課老師都要通過海選、初試、試教、培訓、實習、考核六關才能上線，上線後定期教學評鑑。依孩子的年級、科目與個性配對老師，不合適可以更換。"
+  crumbs={[{ name: '老師', href: '/teachers/' }]}
+>
+  <PageHead
+    title="會教，<br>比會念書更難"
+    lead="我們找的不是成績最好的人，是能讓孩子聽懂的人。每位老師都先通過六關才上線；配對之後覺得不合適，告訴輔導老師就能換。"
+    crumbs={[{ name: '老師' }]}
+  >
+    <Mascot name="ryan" w={180} class="ph__solo" />
+  </PageHead>
+
+  <section class="sec" style="padding-top:clamp(40px,5vw,64px)" data-filter>
+    <div class="wrap">
+      <div class="fbar" data-rv>
+        <div class="chips" role="group" aria-label="依年級或科目篩選">
+          {cats.map((c, i) => <button class="chip chip--sm" type="button" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+        </div>
+        <p class="small" aria-live="polite">顯示 <b data-filter-count>{teachers.length}</b> 位　<span class="tag tag--demo">示意名單</span></p>
+      </div>
+      <ul class="tgrid">
+        {teachers.map((t, i) => (
+          <li class="tcard card card--s" data-tags={[...t.stages, t.subject].join('|')} data-rv={(i % 3) * 90}>
+            <div class="tcard__ph">
+              <Pic name={t.img as ImgKey} alt={`${t.name}，${t.subject}老師`} w={720} pos="50% 22%" />
+              <span class="tag tag--yellow">{t.subject}</span>
+            </div>
+            <div class="tcard__b">
+              <h3>{t.name}<small>教學 {t.years} 年・{t.stages.join('／')}</small></h3>
+              <blockquote>{t.line}</blockquote>
+              <div class="tcard__t">{t.tags.map((x) => <span class="tag">{x}</span>)}</div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="empty" data-filter-empty hidden>這個條件目前沒有示意老師。實際配對時，顧問會依孩子的狀況推薦。</p>
+    </div>
+  </section>
+
+  <section class="sec sec--ink" id="gates">
+    <div class="wrap">
+      <Head title="每位老師，<span class='keep'>都先過這六關</span>" lead="每一關都在確認同一件事：這位老師能不能讓孩子聽懂。" />
+      <ol class="gates" data-rv="100">
+        {gates.map((g) => (
+          <li>
+            <h3>{g.name}</h3>
+            <p>{g.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <Head title="老師怎麼配對" />
+      <ul class="guar">
+        <li class="card card--s" data-rv>
+          <span class="shape shape--circle" aria-hidden="true"></span>
+          <h3>先了解孩子</h3>
+          <p>顧問會問年級、學校版本、卡關的科目，也會問孩子的個性：慢熟、好動，還是容易緊張。</p>
+        </li>
+        <li class="card card--s" data-rv="90">
+          <span class="shape shape--square" aria-hidden="true"></span>
+          <h3>體驗課先試</h3>
+          <p>體驗課由推薦的老師實際上一堂。孩子上完的反應，比任何介紹都準。</p>
+        </li>
+        <li class="card card--s" data-rv="180">
+          <span class="shape shape--blob" aria-hidden="true"></span>
+          <h3>不合適就換</h3>
+          <p>開課後覺得不對，告訴輔導老師就能更換，不需要說明理由。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <Book uid="teachers" title="先上一堂，<br>看他和老師合不合" />
+</Base>

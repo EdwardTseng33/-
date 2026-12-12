@@ -1,0 +1,44 @@
+---
+// 首頁主視覺：一堂可以親手回答的線上課。沒有 JS 時顯示完整解題過程。
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import Pic from './Pic.astro';
+import Mascot from './Mascot.astro';
+import { img } from '../data/img';
+---
+<div class="hero__vis live" data-lesson>
+  <div class="live__stage">
+    <div class="live__bar">
+      <span class="live__dot"></span><span><b>上課中</b></span><span>國一數學｜一元一次方程式</span><span class="live__time" data-clock>24:18</span>
+    </div>
+    <div class="live__body">
+      <div class="board">
+        <p class="board__q">小安買了 2 枝筆，再加一本 6 元的筆記本，一共 14 元。一枝筆多少錢？</p>
+        <div class="eq" data-eq aria-hidden="true">
+          <span class="eq__pen">筆</span><span class="eq__pen">筆</span><span class="eq__six">＋ 6 元</span><span class="eq__is">＝</span><span class="eq__tot" data-eq-tot>14 元</span>
+        </div>
+        <div class="board__math" data-lines role="img" aria-label="白板上的解題過程：2x + 6 = 14，2x = 14 − 6，2x = 8，x = 4">
+          <div>2x + 6 = 14</div>
+          <div class="c">2x = 14 − 6</div>
+          <div>2x = 8</div>
+          <div class="r">x = 4</div>
+        </div>
+        <p class="tsay" data-say aria-live="polite"><b>老師</b><span>為什麼兩邊要同時減 6？因為等號兩邊要保持一樣重。</span></p>
+      </div>
+      <div class="live__side">
+        <div class="tile"><Pic name="t2" w={320} pos="50% 30%" eager /><span>授課老師</span></div>
+        <div class="tile tile--on"><Pic name="kidLaptop" w={320} pos="66% 30%" eager /><span data-you>小安｜國一</span></div>
+        <div class="live__ta"><Image src={img.av3} alt="" width={30} /><span>輔導老師<small data-ta>課堂紀錄中</small></span></div>
+      </div>
+    </div>
+    <div class="ans" data-ans hidden>
+      <span class="ans__k">換你當小安</span>
+      <div class="ans__opts" data-opts></div>
+    </div>
+  </div>
+  <div class="live__report" data-report>
+    <i><Icon name="check" /></i>
+    <span><strong>課後報告已送給家長</strong><br /><span data-report-text>今日重點：等量公理、移項</span></span>
+  </div>
+  <Mascot name="ryan" w={116} class="live__lumi" />
+</div>

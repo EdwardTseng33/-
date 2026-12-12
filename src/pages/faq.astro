@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
+import Mascot from '../components/Mascot.astro';
+import { site } from '../data/site';
+import { faqs } from '../data/content';
+
+const cats = ['全部', ...new Set(faqs.map((f) => f.cat))];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Base
+  page="faq"
+  title="常見問題：體驗課、上課方式、老師與費用"
+  description="OneClass 真人 Live 家教常見問題：體驗課要付費嗎、需要什麼設備、可以換老師嗎、家長怎麼知道孩子學得如何、費用怎麼算、可以退費嗎。"
+  crumbs={[{ name: '常見問題', href: '/faq/' }]}
+  jsonld={[faqLd]}
+>
+  <PageHead
+    title="想問的，<br>先在這裡找答案"
+    lead="找不到你的問題？直接打給我們，或在 LINE 上問，真人回覆。"
+    crumbs={[{ name: '常見問題' }]}
+  >
+    <Mascot name="search" w={230} class="ph__solo" />
+  </PageHead>
+
+  <section class="sec" style="padding-top:clamp(40px,5vw,64px)" data-filter>
+    <div class="wrap wrap--narrow">
+      <div class="fbar" data-rv>
+        <div class="search">
+          <Icon name="search" />
+          <label class="sr" for="faq-q">搜尋問題</label>
+          <input class="inp" id="faq-q" type="search" placeholder="輸入關鍵字，例如：退費、設備、換老師" data-filter-q />
+        </div>
+        <p class="small" aria-live="polite">找到 <b data-filter-count>{faqs.length}</b> 題</p>
+      </div>
+      <div class="chips" role="group" aria-label="依主題篩選" style="margin-bottom:26px" data-rv>
+        {cats.map((c, i) => <button class="chip chip--sm" type="button" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+      </div>
+      <div class="faq" data-rv="100">
+        {faqs.map((f) => (
+          <details data-tags={f.cat}>
+            <summary>{f.q}<Icon name="plus" /></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <p class="empty" data-filter-empty hidden>
+        找不到相關問題。換個關鍵字試試，或直接撥 <a class="link" href={site.phoneHref}>{site.phone}</a>。
+      </p>
+    </div>
+  </section>
+
+  <section class="sec sec--yellow" data-dock-hide>
+    <div class="wrap wrap--narrow" style="text-align:center" data-rv>
+      <h2 class="h2">還有問題，直接問人最快</h2>
+      <p class="lead" style="margin:16px auto 0;max-width:26em;color:var(--ink)">打電話或在 LINE 上留言都可以。也可以先預約體驗課，顧問來電時一起問。</p>
+      <div class="hero__cta" style="margin-top:28px;justify-content:center">
+        <a class="btn" href={site.phoneHref}><Icon name="phone" />{site.phone}</a>
+        <a class="btn" href={site.lineUrl}><Icon name="chat" />LINE 問問題</a>
+        <a class="btn btn--coral btn--arrow" href="/trial/">預約免費體驗課<span class="arr"><Icon name="arrow" /></span></a>
+      </div>
+    </div>
+  </section>
+</Base>

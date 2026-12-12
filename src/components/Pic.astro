@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import { img, type ImgKey } from '../data/img';
+// pos／mpos：桌機與手機各自的焦點（object-position）。手機沒指定就沿用桌機。
+interface Props { name: ImgKey; alt?: string; w?: number; pos?: string; mpos?: string; class?: string; eager?: boolean; sizes?: string; par?: string }
+const { name, alt = '', w = 900, pos, mpos, class: cls, eager = false, sizes, par } = Astro.props;
+const focus = [pos && `--pos:${pos}`, mpos && `--mpos:${mpos}`].filter(Boolean).join(';');
+const src = img[name];
+const widths = [Math.round(w / 2), w].filter((x) => x <= src.width);
+---
+<Image
+  src={src}
+  alt={alt}
+  class={cls}
+  widths={widths.length ? widths : [src.width]}
+  sizes={sizes ?? `(max-width: 760px) 100vw, ${Math.round(w / 2)}px`}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  style={focus || undefined}
+  data-par={par}
+/>

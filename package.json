@@ -1,0 +1,24 @@
+{
+  "name": "oneclass-tutor-site",
+  "version": "1.0.0",
+  "description": "OneClass 真人 Live 家教官網重構 POC",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "build:artifact": "astro build && node scripts/build-preview.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EdwardTseng33/-.git"
+  },
+  "bugs": {
+    "url": "https://github.com/EdwardTseng33/-/issues"
+  },
+  "homepage": "https://github.com/EdwardTseng33/-#readme",
+  "devDependencies": {
+    "astro": "^7.5.1"
+  },
+  "private": true,
+  "type": "module"
+}

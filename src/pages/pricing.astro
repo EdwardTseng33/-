@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Head from '../components/Head.astro';
+import PageHead from '../components/PageHead.astro';
+import Mascot from '../components/Mascot.astro';
+import Book from '../components/Book.astro';
+import { pricing, faqs } from '../data/content';
+
+const feeFaqs = faqs.filter((f) => f.cat === '費用' || f.q.includes('體驗課要付費'));
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: feeFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const shapes = ['circle', 'square', 'blob'];
+---
+
+<Base
+  page="pricing"
+  title="費用：線上一對一家教怎麼收費"
+  description="OneClass 真人 Live 家教的費用依年級、每週堂數與方案長度計算。先用試算看每堂與每月大約多少，體驗課後由顧問提供明確報價。首堂體驗課免費，未使用堂數可依合約退費。"
+  crumbs={[{ name: '費用', href: '/pricing/' }]}
+  jsonld={[faqLd]}
+>
+  <PageHead
+    title="多少錢，<br>不必等來電才知道"
+    lead="費用只看三件事：孩子的年級、每週上幾堂、一次買多少堂。先自己算一遍，心裡有數再約體驗課。"
+    crumbs={[{ name: '費用' }]}
+  >
+    <Mascot name="willow" w={230} class="ph__solo" />
+  </PageHead>
+
+  <section class="sec" style="padding-top:clamp(40px,5vw,64px)">
+    <div class="wrap">
+      <div class="calc card" data-calc={JSON.stringify({ base: pricing.base, terms: pricing.terms })} data-rv>
+        <div class="calc__l">
+          <fieldset>
+            <legend>孩子的年級</legend>
+            <div class="chips">
+              {Object.keys(pricing.base).map((k) => <button class="chip" type="button" data-k="stage" data-v={k} aria-pressed={k === '國中' ? 'true' : 'false'}>{k}</button>)}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>每週上幾堂</legend>
+            <div class="chips">
+              {pricing.perWeek.map((n) => <button class="chip" type="button" data-k="per" data-v={n} aria-pressed={n === 2 ? 'true' : 'false'}>{n} 堂</button>)}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>方案長度</legend>
+            <div class="chips">
+              {pricing.terms.map((t, i) => (
+                <button class="chip" type="button" data-k="term" data-v={i} aria-pressed={i === 1 ? 'true' : 'false'}>{t.label}<small>{t.lessons} 堂</small></button>
+              ))}
+            </div>
+          </fieldset>
+          <p class="small"><span class="tag tag--demo">示意價格</span>　數字用來展示試算互動，不代表實際報價。</p>
+        </div>
+        <div class="calc__r" aria-live="polite">
+          <p>每堂 50 分鐘，約</p>
+          <p class="calc__big" data-out="per">NT$ 662</p>
+          <p data-out="save" style="color:rgba(255,255,255,.85)">比體驗方案每堂省 NT$58</p>
+          <dl>
+            <dt>每月大約</dt><dd data-out="month">NT$ 5,296</dd>
+            <dt>方案總額</dt><dd data-out="total">NT$ 26,480</dd>
+            <dt>可上課週數</dt><dd><span data-out="weeks">20</span> 週</dd>
+          </dl>
+          <a class="btn btn--coral btn--lg btn--arrow btn--block" href="/trial/">先上一堂免費體驗課<span class="arr"><Icon name="arrow" /></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--peach">
+    <div class="wrap">
+      <Head title="每一堂的費用，<span class='keep'>包含這六件事</span>" lead="一般家教的鐘點費只買到上課那一小時。這裡的每一堂，連課前課後一起算。" />
+      <ul class="checks inc" data-rv="100">
+        {pricing.included.map((x) => <li><Icon name="check" />{x}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <Head title="三個讓你放心開始的約定" />
+      <ul class="guar">
+        {pricing.guarantees.map((g, i) => (
+          <li class="card card--s" data-rv={i * 90}>
+            <span class={`shape shape--${shapes[i]}`} aria-hidden="true"></span>
+            <h3>{g.title}</h3>
+            <p>{g.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="small" style="margin-top:18px"><span class="tag tag--demo">待確認</span>　更換老師與退費條件為內容需求，以實際合約為準。</p>
+    </div>
+  </section>
+
+  <section class="sec sec--peach2">
+    <div class="wrap row">
+      <div style="flex:1 1 300px" data-rv>
+        <h2 class="h2">關於費用，<br />家長常問</h2>
+        <p style="margin-top:22px"><a class="link-arrow" href="/faq/">看全部常見問題<Icon name="arrow" /></a></p>
+      </div>
+      <div class="faq" style="flex:1.6 1 520px" data-rv="100">
+        {feeFaqs.map((f) => (
+          <details>
+            <summary>{f.q}<Icon name="plus" /></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Book uid="pricing" title="先上一堂免費的，<br>再談要不要付費" />
+</Base>

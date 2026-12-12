@@ -1,0 +1,25 @@
+---
+import Scribble from './Scribble.astro';
+interface Props { title: string; lead?: string; crumbs: { name: string; href?: string }[] }
+const { title, lead, crumbs } = Astro.props;
+const lines = title.split('<br>');
+---
+<section class="ph">
+  <span class="blot" style="left:2%;bottom:14%;width:56px;height:56px;rotate:-12deg" aria-hidden="true"></span>
+  <span class="blot" style="right:38%;top:10%;width:40px;height:40px;rotate:14deg" aria-hidden="true"></span>
+  <div class="wrap ph__in">
+    <div class="ph__txt" data-rv>
+      <nav aria-label="麵包屑">
+        <ol class="crumb">
+          <li><a href="/">首頁</a></li>
+          {crumbs.map((c) => <li>{c.href ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
+        </ol>
+      </nav>
+      <h1 class="h1">{lines.map((l, i) => <span class="ln" style={`--i:${i}`}><span set:html={l} /></span>)}</h1>
+      <Scribble />
+      {lead && <p class="lead">{lead}</p>}
+      <slot name="actions" />
+    </div>
+    <slot />
+  </div>
+</section>

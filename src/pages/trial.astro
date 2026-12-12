@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Mascot from '../components/Mascot.astro';
+import Picker from '../components/Picker.astro';
+import { picker } from '../data/site';
+---
+
+<Base
+  page="trial"
+  title="預約免費體驗課"
+  description="預約 OneClass 真人 Live 家教免費體驗課：選孩子的年級與科目、勾可以上課的時段、留下聯絡方式。顧問 1 個工作日內來電，首堂不收費。"
+  crumbs={[{ name: '預約免費體驗課', href: '/trial/' }]}
+  noDock
+>
+  <section class="ph" style="padding-bottom:clamp(64px,8vw,112px)">
+    <div class="wrap">
+      <div class="stepper" data-stepper>
+        <div style="text-align:center;margin-bottom:32px">
+          <h1 class="h1" style="font-size:clamp(32px,4vw,52px)">三個步驟，約一堂免費體驗課</h1>
+          <p class="lead" style="margin:14px auto 0;max-width:28em">大約一分鐘。首堂不收費，上完覺得不適合，不用做任何事。</p>
+        </div>
+
+        <ol class="stepper__bar" aria-label="預約進度">
+          <li data-step-mark><b>1</b>孩子的狀況</li>
+          <li data-step-mark><b>2</b>方便的時段</li>
+          <li data-step-mark><b>3</b>聯絡方式</li>
+        </ol>
+
+        <div data-trial>
+          <div data-trial-hide>
+            <div class="stepper__panel card" data-step>
+              <h2>孩子現在幾年級，最想加強哪一科？</h2>
+              <p>先選一科就好，其他科目可以在顧問來電時再說。</p>
+              <Picker />
+              <div class="stepper__nav">
+                <span></span>
+                <button class="btn btn--coral btn--lg btn--arrow" type="button" data-go="1">下一步：選時段<span class="arr"><Icon name="arrow" /></span></button>
+              </div>
+            </div>
+
+            <div class="stepper__panel card" data-step hidden>
+              <h2>哪些時間方便上課？</h2>
+              <p>可以複選，也可以先跳過。顧問會依你勾的時段安排體驗課。</p>
+              <div class="stack" style="gap:22px">
+                <fieldset class="fld" style="border:0;padding:0;margin:0;min-width:0">
+                  <legend style="font-weight:700;margin-bottom:10px;padding:0">星期</legend>
+                  <div class="days" data-multi data-note="#day-note" data-fmt="已選：星期{}" data-empty="還沒選，顧問會來電和你約">
+                    {picker.days.map((d) => <button class="chip" type="button" data-v={d} aria-pressed="false" aria-label={`星期${d}`}>{d}</button>)}
+                  </div>
+                  <p class="small" id="day-note" style="margin-top:10px" aria-live="polite"></p>
+                </fieldset>
+                <fieldset class="fld" style="border:0;padding:0;margin:0;min-width:0">
+                  <legend style="font-weight:700;margin-bottom:10px;padding:0">時段</legend>
+                  <div class="chips" data-multi>
+                    {picker.slots.map((s) => <button class="chip" type="button" data-v={s} aria-pressed="false">{s}</button>)}
+                  </div>
+                </fieldset>
+              </div>
+              <div class="stepper__nav">
+                <button class="btn" type="button" data-go="0"><Icon name="back" />上一步</button>
+                <button class="btn btn--coral btn--lg btn--arrow" type="button" data-go="2">下一步：留聯絡方式<span class="arr"><Icon name="arrow" /></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stepper__panel card" data-step hidden>
+            <h2 data-trial-hide>最後，怎麼聯絡你？</h2>
+            <p data-trial-hide>只需要稱呼和手機。顧問會在 1 個工作日內來電，和你約體驗課時間。</p>
+            <form novalidate class="stack" style="gap:18px">
+              <p class="pick"><strong>你選的體驗課</strong><span data-pick-title>國中｜數學 一對一體驗課</span></p>
+              <div class="fld">
+                <label for="tr-name">怎麼稱呼你</label>
+                <input class="inp" id="tr-name" name="name" autocomplete="name" placeholder="例如：王媽媽" data-req="text" aria-describedby="tr-name-e" />
+                <p class="err" id="tr-name-e" hidden>請留下稱呼，顧問來電時才知道怎麼稱呼你。</p>
+              </div>
+              <div class="fld">
+                <label for="tr-tel">手機號碼</label>
+                <input class="inp" id="tr-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="0912 345 678" data-req="phone" aria-describedby="tr-tel-e" />
+                <p class="err" id="tr-tel-e" hidden>請輸入正確的手機或市話號碼，例如 0912 345 678。</p>
+              </div>
+              <div class="fld">
+                <label for="tr-note">想先讓顧問知道的事<span class="small">（選填）</span></label>
+                <textarea class="inp" id="tr-note" name="note" rows="3" placeholder="例如：數學應用題常看不懂題目"></textarea>
+              </div>
+              <div class="stepper__nav" style="margin-top:4px">
+                <button class="btn" type="button" data-go="1"><Icon name="back" />上一步</button>
+                <button class="btn btn--coral btn--lg" type="submit">送出預約</button>
+              </div>
+              <p class="small">送出即表示同意<a href="/faq/">隱私權政策</a>與<a href="/faq/">服務條款</a>。</p>
+            </form>
+            <div class="done" data-done hidden tabindex="-1">
+              <Mascot name="lumi" w={120} class="done__m" />
+              <h2 class="h3"><span data-done-name></span>，已收到你的預約</h2>
+              <p class="lead" style="margin-top:8px">接下來會發生這三件事：</p>
+              <ol class="next">
+                <li><b>1</b><span>顧問來電<small>1 個工作日內，確認孩子的狀況與體驗課時間</small></span></li>
+                <li><b>2</b><span>上體驗課<small>真人一對一，家長可以坐在旁邊一起看</small></span></li>
+                <li><b>3</b><span>收到學習報告與建議<small>滿意再開始，不適合不用做任何事</small></span></li>
+              </ol>
+              <p style="margin-top:8px"><a class="btn" href="/how-it-works/">先看一堂課怎麼上<Icon name="arrow" /></a></p>
+            </div>
+          </div>
+        </div>
+
+        <ul class="side-proof">
+          <li><Icon name="check" />首堂體驗課免費</li>
+          <li><Icon name="check" />不適合不用開始</li>
+          <li><Icon name="check" />5,000+ 位家長的共同見證</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

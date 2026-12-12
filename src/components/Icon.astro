@@ -1,0 +1,18 @@
+---
+interface Props { name: string; class?: string }
+const { name, class: cls = '' } = Astro.props;
+const paths: Record<string, string> = {
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  back: 'M19 12H5M11 6l-6 6 6 6',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  plus: 'M12 5v14M5 12h14',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  close: 'M6 6l12 12M18 6L6 18',
+  phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z',
+  search: 'M11 4a7 7 0 105 12l4 4M11 4a7 7 0 017 7',
+  clock: 'M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z',
+  chat: 'M4 5h16v11H9l-5 4V5z',
+};
+const sw = name === 'check' ? 3 : 2.4;
+---
+<svg class={`ico ${cls}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={sw} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>

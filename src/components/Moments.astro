@@ -1,0 +1,31 @@
+---
+// 一堂課的時間軸：四個瞬間各有自己的畫面。手機改成橫向一張一張滑。
+import Pic from './Pic.astro';
+import Mascot from './Mascot.astro';
+import { moments } from '../data/site';
+const key = { writing: 'stuck', lesson: 'seen', aha: 'aha', solo: 'solo' } as const;
+const pos = ['72% 45%', '62% 35%', '55% 35%', '70% 40%'];
+const mpos = ['70% 40%', '60% 30%', '50% 30%', '66% 40%'];
+---
+<div class="tl" data-rv role="list" aria-label="一堂課的四個瞬間">
+  <svg class="tl__line" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 30 C 60 8, 100 52, 150 30 S 240 8, 300 30 S 390 52, 450 30 S 540 8, 600 30 S 690 52, 750 30 S 840 8, 900 30 S 990 52, 1050 30 S 1140 8, 1200 30" />
+    <path class="go" pathLength="1" d="M0 30 C 60 8, 100 52, 150 30 S 240 8, 300 30 S 390 52, 450 30 S 540 8, 600 30 S 690 52, 750 30 S 840 8, 900 30 S 990 52, 1050 30 S 1140 8, 1200 30" />
+  </svg>
+  {moments.map((m, i) => (
+    <article class="tl__c card" role="listitem">
+      <span class="tl__time">{m.time}</span>
+      <div class="tl__ph">
+        <Pic name={key[m.img as keyof typeof key]} alt={m.alt} w={720} pos={pos[i]} mpos={mpos[i]} sizes="(max-width: 640px) 80vw, (max-width: 1000px) 46vw, 290px" />
+        <p class="tl__note">{m.note}</p>
+      </div>
+      <div class="tl__b">
+        <div class="n">0{i + 1}</div>
+        <h3>{m.title}</h3>
+        <p>{m.text}</p>
+      </div>
+      {i === 0 && <Mascot name="lucy" w={92} class="tl__m" style="left:-30px;top:-46px" />}
+      {i === 3 && <Mascot name="lumi" w={84} class="tl__m" style="right:-26px;bottom:-34px" />}
+    </article>
+  ))}
+</div>

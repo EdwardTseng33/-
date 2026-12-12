@@ -1,0 +1,65 @@
+---
+// 分件角色：腳、身體、手、配件各自擺動（做法取自師培站）。點一下會跳。
+interface Props {
+  name: 'lumi' | 'ryan' | 'lucy' | 'willow' | 'search' | 'victor';
+  w?: number;
+  class?: string;
+  style?: string;
+}
+const { name, w = 120, class: cls = '', style = '' } = Astro.props;
+const ratio = { lumi: 194 / 227, ryan: 204 / 187, lucy: 1, willow: 532 / 388, search: 266 / 168, victor: 1 }[name];
+const u = (f: string) => `/mascot/${f}.png`;
+---
+<span class={`msc msc--${name} ${cls}`} style={`width:${w}px;aspect-ratio:1/${ratio.toFixed(4)};${style}`} data-mascot aria-hidden="true">
+  {name === 'lumi' && (
+    <>
+      <img src={u('lumi2-legs')} alt="" style="left:31.25%;top:64.6%;width:37.5%" loading="lazy" />
+      <span class="msc__body" style="transform-origin:50% 88%;animation:m-bob 3.2s ease-in-out infinite">
+        <img src={u('lumi2-body')} alt="" style="left:0;top:0;width:100%" loading="lazy" />
+        <img src={u('lumi2-strap')} alt="" style="left:4.7%;top:39%;width:72.9%;transform-origin:8% 10%;animation:m-hand-r 4.6s ease-in-out infinite" loading="lazy" />
+        <img class="msc__hand" src={u('lumi2-hand-l')} alt="" style="left:26%;top:57%;width:23%;transform-origin:92% 20%;animation:m-hand-l 1.9s ease-in-out infinite" loading="lazy" />
+        <img class="msc__hand" src={u('lumi2-hand-r')} alt="" style="left:56%;top:51%;width:25%;transform-origin:6% 20%;animation:m-hand-r 2.7s ease-in-out -0.8s infinite" loading="lazy" />
+      </span>
+    </>
+  )}
+  {name === 'ryan' && (
+    <>
+      <img src={u('ryan2-legs')} alt="" style="left:28.2%;top:72.2%;width:43.6%" loading="lazy" />
+      <span class="msc__body" style="transform-origin:50% 86%;animation:m-bob 3.9s ease-in-out infinite">
+        <img src={u('ryan2-body')} alt="" style="left:5.5%;top:6.7%;width:89%" loading="lazy" />
+        <img src={u('ryan2-headphones')} alt="" style="left:14.8%;top:14%;width:70%;transform-origin:50% 90%;animation:m-sway 5.2s ease-in-out infinite" loading="lazy" />
+        <img class="msc__hand" src={u('ryan2-hand-l')} alt="" style="left:6.6%;top:40%;width:17%;transform-origin:85% 92%;animation:m-hand-l 2.2s ease-in-out infinite" loading="lazy" />
+        <img class="msc__hand" src={u('ryan2-hand-r')} alt="" style="left:74.6%;top:36%;width:17%;transform-origin:15% 92%;animation:m-hand-r 1.7s ease-in-out -0.6s infinite" loading="lazy" />
+      </span>
+    </>
+  )}
+  {name === 'lucy' && (
+    <>
+      <img src={u('lucy-legs')} alt="" style="left:36.333%;top:58.667%;width:29.333%" loading="lazy" />
+      <span class="msc__body" style="transform-origin:50% 72%;animation:m-lucy 2.9s ease-in-out infinite">
+        <img src={u('lucy-worry-body')} alt="" style="left:21%;top:8%;width:63.333%" loading="lazy" />
+        <img class="msc__hand" src={u('lucy-hand-l')} alt="" style="left:32%;top:48.333%;width:16.667%;transform-origin:90% 40%;animation:m-lucy-l 1.45s ease-in-out infinite" loading="lazy" />
+        <img class="msc__hand" src={u('lucy-hand-r')} alt="" style="left:58%;top:44.667%;width:16.667%;transform-origin:10% 40%;animation:m-lucy-r 1.45s ease-in-out -0.5s infinite" loading="lazy" />
+      </span>
+      <img src={u('lucy-mood')} alt="" style="left:9.667%;top:5.667%;width:14.667%;transform-origin:50% 100%;animation:m-mood 2.2s ease-in-out infinite" loading="lazy" />
+    </>
+  )}
+  {name === 'willow' && (
+    <>
+      <img src={u('willow2-legs')} alt="" style="left:30.93%;top:50.38%;width:37.11%;transform-origin:50% 96%;animation:m-legs 3.8s ease-in-out infinite" loading="lazy" />
+      <span class="msc__body" style="transform-origin:50% 28%;animation:m-willow 3.8s ease-in-out -0.22s infinite">
+        <span class="msc__part msc__hand" style="left:0.52%;top:14.29%;width:20.62%;transform-origin:92% 92%;animation:m-arm 1.5s ease-in-out infinite"><img src={u('willow2-hand-wave')} alt="" loading="lazy" /></span>
+        <img src={u('willow2-body')} alt="" style="left:14.43%;top:1.5%;width:70.1%" loading="lazy" />
+        <span class="msc__part" style="left:61.08%;top:40.04%;width:38.4%;transform-origin:4% 55%;animation:m-book 2.6s ease-in-out infinite"><img src={u('willow2-hand-book')} alt="" loading="lazy" /></span>
+      </span>
+    </>
+  )}
+  {name === 'search' && (
+    <>
+      <img src={u('willow3-base')} alt="" style="left:0;top:0;width:100%" loading="lazy" />
+      <img class="msc__hand" src={u('willow3-hand-r')} alt="" style="left:80.5%;top:29%;width:19.6%;transform-origin:8% 10%;animation:m-hand-r 3.1s ease-in-out -0.6s infinite" loading="lazy" />
+      <img src={u('willow3-glass-hand')} alt="" style="left:-7.7%;top:9%;width:51.7%;transform-origin:12% 88%;animation:m-search 5.2s ease-in-out infinite" loading="lazy" />
+    </>
+  )}
+  {name === 'victor' && <img src={u('victor-body')} alt="" style="left:0;top:0;width:100%;transform-origin:50% 60%;animation:m-float 3.6s ease-in-out infinite" loading="lazy" />}
+</span>

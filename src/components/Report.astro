@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import { report } from '../data/content';
+interface Props { tilt?: boolean }
+const { tilt = true } = Astro.props;
+---
+<article class="rep card" style={tilt ? undefined : 'rotate:none'} aria-label="課後學習報告示意">
+  <header class="rep__top">
+    <span><b>{report.student}</b>{report.lesson}</span>
+    <span class="tag tag--yellow">{report.date}</span>
+  </header>
+  <div class="rep__body">
+    <div>
+      <h4>今天學了什麼</h4>
+      <div class="chips">{report.focus.map((f) => <span class="tag">{f}</span>)}</div>
+    </div>
+    <div>
+      <h4>學得怎麼樣</h4>
+      {report.bars.map((b) => (
+        <div class:list={['bar', { 'bar--low': b.value < 70 }]}>
+          <span>{b.label}</span><i style={`--v:${b.value}%`}></i><b data-count={b.value}>{b.value}</b>
+        </div>
+      ))}
+    </div>
+    <div>
+      <h4>老師的話</h4>
+      <p class="rep__note">{report.note}</p>
+    </div>
+    <p class="rep__hw"><Icon name="check" />回家練習：{report.homework}</p>
+  </div>
+</article>

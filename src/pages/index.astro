@@ -1,0 +1,252 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Mascot from '../components/Mascot.astro';
+import Scribble from '../components/Scribble.astro';
+import Head from '../components/Head.astro';
+import Pic from '../components/Pic.astro';
+import Picker from '../components/Picker.astro';
+import Moments from '../components/Moments.astro';
+import Trio from '../components/Trio.astro';
+import Book from '../components/Book.astro';
+import Report from '../components/Report.astro';
+import LiveLesson from '../components/LiveLesson.astro';
+import Attention from '../components/Attention.astro';
+import Deck from '../components/Deck.astro';
+import { Image } from 'astro:assets';
+import { img } from '../data/img';
+import { site, stats, awards, compare, steps } from '../data/site';
+import { stages } from '../data/courses';
+import { faqs } from '../data/content';
+
+const homeFaqs = [faqs[0], faqs[3], faqs[7], faqs[9], faqs[11]];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homeFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Base
+  page="home"
+  title="OneClass 真人 Live 家教｜國小・國中・高中線上一對一家教"
+  description={site.description}
+  jsonld={[faqLd]}
+>
+  <!-- 主視覺：一堂正在上的課 -->
+  <section class="hero">
+    <span class="blot" data-par="-0.14" style="left:3%;top:12%;width:64px;height:64px;rotate:-14deg" aria-hidden="true"></span>
+    <span class="blot" data-par="0.1" style="left:45%;top:5%;width:44px;height:44px;rotate:12deg" aria-hidden="true"></span>
+    <span class="blot" data-par="-0.2" style="right:2%;bottom:22%;width:72px;height:72px;rotate:-10deg" aria-hidden="true"></span>
+    <div class="wrap hero__in">
+      <div class="hero__txt">
+        <ul class="hero__tags" aria-label="服務範圍">
+          <li class="tag">國小</li>
+          <li class="tag">國中</li>
+          <li class="tag">高中</li>
+          <li class="tag tag--ink">線上真人一對一</li>
+        </ul>
+        <div>
+          <h1 class="h1"><span class="ln"><span>孩子卡在哪一步，</span></span><span class="ln" style="--i:1"><span>老師當下就看見</span></span></h1>
+          <Scribble />
+        </div>
+        <p class="lead">
+          在大班課裡，聽不懂的孩子通常不會舉手。OneClass 一位老師一次只教一個孩子：卡住就停下來，換個講法講到懂。每堂課後，你會收到一份學習報告。
+        </p>
+        <div class="hero__cta" data-dock-hide>
+          <a class="btn btn--coral btn--lg btn--arrow" href="#book">預約免費體驗課<span class="arr"><Icon name="arrow" /></span></a>
+          <a class="btn btn--ghost btn--lg" href="#moments">一堂課怎麼上</a>
+          <p class="hero__try only-d"><span>右邊這題可以直接作答</span><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M2 20 C 18 4, 36 4, 52 14 M44 8 l9 6 -9 7" /></svg></p>
+        </div>
+        <div class="hero__proof">
+          <div class="faces" aria-hidden="true">
+            <Image src={img.av1} alt="" width={40} /><Image src={img.av3} alt="" width={40} /><Image src={img.av4} alt="" width={40} /><Image src={img.av5} alt="" width={40} />
+          </div>
+          <p><strong>5,000+ 位家長</strong>的共同見證<br />首堂體驗課免費，不適合就不用開始</p>
+        </div>
+      </div>
+
+      <LiveLesson />
+    </div>
+  </section>
+
+  <!-- 數字 -->
+  <section class="sec-stats" aria-label="OneClass 的累積">
+    <div class="wrap" data-rv>
+      <dl class="stats card">
+        {stats.map((s, i) => (
+          <div>
+            <dt>{s.label}</dt>
+            <dd style={i === 0 ? 'color:var(--coral-d)' : undefined}>
+              <span data-count={s.value}>{s.value.toLocaleString('en-US')}</span>{s.suffix === '年' ? <small>年</small> : s.suffix}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="awards"><span class="tag tag--yellow">獲獎肯定</span>{awards.map((a) => <span>{a}</span>)}</p>
+    </div>
+  </section>
+
+  <!-- 一堂課裡的四個瞬間 -->
+  <section class="sec sec--peach" id="moments" style="margin-top:clamp(48px,6vw,80px)">
+    <div class="wrap">
+      <Head title="一堂課裡的<br>四個瞬間" lead="一對一不是把大班課搬到螢幕上。差別在這四個瞬間，老師的眼睛只在你的孩子身上。" center />
+      <Moments />
+    </div>
+  </section>
+
+  <!-- 三位老師 -->
+  <Trio />
+
+  <!-- 家長拿到什麼：課後報告 -->
+  <section class="sec sec--ink" id="report" data-chalk>
+    <div class="wrap row" style="align-items:center">
+      <div style="flex:1 1 420px" data-rv>
+        <h2 class="h2">問他今天上得怎樣，<br />他只會說「還好」</h2>
+        <Scribble />
+        <p class="lead" style="margin-top:20px;max-width:27em">所以每堂課後，老師替他回答。今天學了什麼、哪裡還不穩、下一堂要做什麼，寫成一份報告送到你手機。不用等段考成績單才知道。</p>
+        <ul class="checks checks--w" style="margin-top:22px;max-width:30em">
+          <li><Icon name="check" /><span>用孩子實際作答的狀況說明，不是一句「要多練習」</span></li>
+          <li><Icon name="check" /><span>輔導老師跟進作業，你不用每天追問</span></li>
+          <li><Icon name="check" /><span>顧問定期和你一起看成效，調整課程安排</span></li>
+        </ul>
+        <p style="margin-top:28px"><a class="btn btn--white btn--arrow" href="/how-it-works/#report">看一堂課怎麼上<span class="arr"><Icon name="arrow" /></span></a></p>
+      </div>
+      <div style="flex:1 1 380px;display:flex;justify-content:center" data-rv="140">
+        <div class="repwrap">
+          <p class="ping card card--s"><i><Icon name="check" /></i>小安的課後報告已送達</p>
+          <Report />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 選課器 + 各階段 -->
+  <section class="sec" id="courses">
+    <div class="wrap">
+      <div class="row" style="align-items:center">
+        <div style="flex:1 1 380px" data-rv>
+          <h2 class="h2">告訴我們孩子卡在哪，<br />排一堂他的課</h2>
+          <Scribble />
+          <p class="lead" style="margin-top:20px;max-width:26em">選年級、選科目，先看我們會怎麼帶。體驗課就照這個方向上，不是制式的試聽。</p>
+          <Mascot name="search" w={150} style="margin-top:28px" class="only-d" />
+        </div>
+        <div style="flex:1.15 1 460px" data-rv="120">
+          <Picker>
+            <a class="btn btn--coral btn--lg btn--arrow btn--block" href="#book">預約這堂免費體驗課<span class="arr"><Icon name="arrow" /></span></a>
+          </Picker>
+        </div>
+      </div>
+
+      <div class="stg" style="margin-top:clamp(56px,7vw,88px)" data-rv>
+        {stages.map((s) => (
+          <a href={`/courses/${s.slug}/`}>
+            <span class="stg__n"><Mascot name={s.mascot as 'lumi'} w={s.mascot === 'willow' ? 74 : 56} />{s.name}</span>
+            <span class="stg__t">{s.headline}<small>{s.grades}</small></span>
+            <span class="stg__c">{s.courses.slice(0, 4).map((c) => <span class="tag">{c.name}</span>)}</span>
+            <span class="stg__go" aria-hidden="true"><Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:22px" data-rv>另有每月線上公開課、線上寫作坊、自然探究課、海外中文團體班，全部在線上進行。<a class="link" href="/courses/">看完整課程</a></p>
+    </div>
+  </section>
+
+  <!-- 比較 -->
+  <section class="sec sec--peach" id="compare">
+    <div class="wrap" style="max-width:1144px">
+      <Head title="同樣一堂課，<br>老師有多少時間看著他？" lead="拉拉看班級人數。人越多，輪到你孩子的時間越少；卡住的那一步，也越容易被跳過。" center />
+      <Attention />
+      <h3 class="h3 cmp-h" data-rv>除了時間，還差在這些地方</h3>
+      <div class="cmp-box card" data-rv="100">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col" style="width:19%"><span class="sr">比較項目</span></th>
+              <th scope="col" style="width:31%">{compare.cols[0]}</th>
+              <th scope="col" style="width:25%">{compare.cols[1]}</th>
+              <th scope="col" style="width:25%">{compare.cols[2]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {compare.rows.map((r) => (
+              <tr>
+                <th scope="row">{r[0]}</th>
+                <td><Icon name="check" />{r[1]}</td>
+                <td>{r[2]}</td>
+                <td>{r[3]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small only-m" style="margin-bottom:6px">左右滑動，看 7 項差別</p>
+      <ul class="cmp-m">
+        {compare.rows.map((r) => (
+          <li class="card card--s">
+            <h3>{r[0]}</h3>
+            <strong>{r[1]}</strong>
+            <dl>
+              <dt>傳統家教</dt><dd>{r[2]}</dd>
+              <dt>補習班</dt><dd>{r[3]}</dd>
+            </dl>
+          </li>
+        ))}
+      </ul>
+      <div class="cta-band" data-rv>
+        <p>差別用說的不準，上一堂最清楚。<small>首堂體驗課免費，家長可以坐在旁邊一起看。</small></p>
+        <a class="btn btn--coral btn--arrow" href="#book">預約免費體驗課<span class="arr"><Icon name="arrow" /></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 家長的話 -->
+  <section class="sec" id="voices">
+    <div class="wrap row" style="align-items:center">
+      <div class="vo2" data-rv>
+        <h2 class="h2">家長怎麼說</h2>
+        <Scribble />
+        <p class="lead" style="margin-top:20px;max-width:22em">這些是家長留給我們的原話。一張一張翻，看看跟你家的情況像不像。</p>
+        <div class="vo2__ph photo photo--ink"><Pic name="momSofa" alt="媽媽和女兒一起坐在沙發上看筆電" w={900} pos="40% 40%" mpos="45% 35%" par="0.04" /></div>
+        <p style="margin-top:26px"><a class="link-arrow" href="/stories/">看更多家長見證<Icon name="arrow" /></a></p>
+      </div>
+      <div style="flex:1.2 1 440px;min-width:0" data-rv="120"><Deck /></div>
+    </div>
+  </section>
+
+  <!-- 步驟 -->
+  <section class="sec sec--peach2" id="steps">
+    <div class="wrap">
+      <Head title="4 個步驟，<span class='keep'>上到第一堂體驗課</span>" center />
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="card card--s" data-rv={i * 90}>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 常見問題 -->
+  <section class="sec" id="questions">
+    <div class="wrap row">
+      <div style="flex:1 1 300px" data-rv>
+        <h2 class="h2">家長常問的事，<br />先回答你</h2>
+        <Scribble />
+        <p style="margin-top:22px"><a class="link-arrow" href="/faq/">看全部常見問題<Icon name="arrow" /></a></p>
+      </div>
+      <div class="faq" style="flex:1.6 1 520px" data-rv="100">
+        {homeFaqs.map((f) => (
+          <details>
+            <summary>{f.q}<Icon name="plus" /></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Book uid="home" id="book" />
+</Base>

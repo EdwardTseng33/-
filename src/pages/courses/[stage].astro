@@ -1,0 +1,159 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Mascot from '../../components/Mascot.astro';
+import Head from '../../components/Head.astro';
+import Pic from '../../components/Pic.astro';
+import PageHead from '../../components/PageHead.astro';
+import Report from '../../components/Report.astro';
+import Book from '../../components/Book.astro';
+import type { ImgKey } from '../../data/img';
+import { site, voices } from '../../data/site';
+import { stages, type Stage } from '../../data/courses';
+
+export function getStaticPaths() {
+  return stages.map((s) => ({ params: { stage: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Stage };
+const others = stages.filter((x) => x.slug !== s.slug);
+const quote = voices.find((v) => v.stage === s.name) ?? voices[5];
+
+const courseLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${s.name}線上一對一家教課程`,
+  itemListElement: s.courses.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Course',
+      name: `${s.name}${c.name}`,
+      description: c.text,
+      provider: { '@id': `${site.url}/#org` },
+      educationalLevel: s.name,
+      inLanguage: 'zh-Hant',
+      hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT50M' },
+    },
+  })),
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Base
+  page={`courses-${s.slug}`}
+  title={`${s.name}線上一對一家教：${s.headline}`}
+  description={`OneClass ${s.name}線上一對一家教（${s.grades}）。${s.promise}科目：${s.subjects.join('、')}。每堂課後有學習報告，首堂體驗課免費。`}
+  crumbs={[{ name: '課程', href: '/courses/' }, { name: `${s.name}課程`, href: `/courses/${s.slug}/` }]}
+  jsonld={[courseLd, faqLd]}
+>
+  <PageHead title={`${s.name}<br>${s.headline}`} lead={s.lead} crumbs={[{ name: '課程', href: '/courses/' }, { name: s.name }]}>
+    <div slot="actions" style="margin-top:26px;display:grid;gap:22px">
+      <div class="chips" aria-label="可上的科目">{s.subjects.map((x) => <span class="tag">{x}</span>)}</div>
+      <div class="hero__cta" data-dock-hide>
+        <a class="btn btn--coral btn--lg btn--arrow" href="#book">預約{s.name}免費體驗課<span class="arr"><Icon name="arrow" /></span></a>
+        <a class="btn btn--ghost btn--lg" href="#list">看有哪些課</a>
+      </div>
+    </div>
+    <div class="ph__vis photo photo--ink" data-rv="120">
+      <Pic name={s.img as ImgKey} alt={s.imgAlt} w={900} eager />
+    </div>
+    <Mascot name={s.mascot as 'lumi'} w={s.mascot === 'willow' ? 132 : 104} class="ph__m" />
+  </PageHead>
+
+  <section class="sec">
+    <div class="wrap" style="position:relative">
+      <Head title={`${s.name}的孩子，<span class='keep'>常卡在這三個地方</span>`} lead="先說孩子遇到的狀況，再說我們會怎麼做。如果你家的情況不在這裡，體驗課前直接告訴顧問。" />
+      <Mascot name="lucy" w={132} class="pain__m only-d" />
+      <ul class="pain">
+        {s.pains.map((p, i) => (
+          <li class="card card--s" data-rv={i * 100}>
+            <div class="pain__q">
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+            <p class="pain__a"><b>我們會這樣做</b>{p.fix}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec--peach" id="list">
+    <div class="wrap">
+      <Head title={`${s.name}可以上的課`} lead="不用一次全選。多數家庭從最需要的一門開始，穩定之後再調整。" />
+      <ul class="clist">
+        {s.courses.map((c, i) => (
+          <li class="card card--s" data-rv={(i % 2) * 90}>
+            {c.shape === 'triangle' ? (
+              <svg class="shape shape--triangle" viewBox="0 0 30 27" aria-hidden="true"><path d="M15 2 28 25H2Z" fill="var(--blue)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" /></svg>
+            ) : (
+              <span class={`shape shape--${c.shape}`} aria-hidden="true" />
+            )}
+            <h3>{c.name}</h3>
+            <p>{c.text}</p>
+            <span class="tag">適合：{c.who}</span>
+          </li>
+        ))}
+      </ul>
+      <dl class="rhythm" style="margin-top:28px" data-rv>
+        {s.rhythm.map((r) => (
+          <div>
+            <dt>{r.label}</dt>
+            <dd>{r.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap row" style="align-items:center">
+      <div style="flex:1 1 400px" data-rv>
+        <h2 class="h2">孩子有沒有學會，<br />每堂課後你都知道</h2>
+        <p class="lead" style="margin-top:20px;max-width:27em">不用等到段考成績單。每堂課後，你會收到一份報告：今天學了什麼、哪裡還不穩、下一堂要做什麼。</p>
+        <figure class="quote card card--s" style="margin-top:28px;max-width:460px">
+          <blockquote>{quote.text}</blockquote>
+          <figcaption class="who"><span class="mono">{quote.name[0]}</span><span>{quote.name}<small>{quote.tag}</small></span></figcaption>
+        </figure>
+      </div>
+      <div style="flex:1 1 380px;display:flex;justify-content:center" data-rv="120">
+        <Report />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--peach2">
+    <div class="wrap row">
+      <div style="flex:1 1 300px" data-rv>
+        <h2 class="h2">{s.name}家長常問</h2>
+        <p style="margin-top:22px"><a class="link-arrow" href="/faq/">看全部常見問題<Icon name="arrow" /></a></p>
+      </div>
+      <div class="faq" style="flex:1.6 1 520px" data-rv="100">
+        {s.faqs.map((f) => (
+          <details>
+            <summary>{f.q}<Icon name="plus" /></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-block:clamp(40px,5vw,64px)">
+    <div class="wrap">
+      <h2 class="h3" style="margin-bottom:18px">看其他階段</h2>
+      <div class="others">
+        {others.map((o) => (
+          <a class="btn" href={`/courses/${o.slug}/`}>{o.name}｜{o.headline}<Icon name="arrow" /></a>
+        ))}
+        <a class="btn" href="/courses/#specials">主題課程<Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <Book uid={s.slug} id="book" title={`先上一堂${s.name}課，<br>看孩子的反應再決定`} />
+</Base>

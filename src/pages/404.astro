@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Mascot from '../components/Mascot.astro';
+---
+
+<Base page="404" title="找不到這個頁面" description="這個頁面不存在或已經搬家。回到首頁，或直接預約免費體驗課。">
+  <section class="ph" style="text-align:center;padding-block:clamp(72px,10vw,140px)">
+    <div class="wrap wrap--narrow">
+      <Mascot name="victor" w={150} style="margin-inline:auto;display:block" />
+      <h1 class="h1" style="margin-top:20px">這一頁走丟了</h1>
+      <p class="lead" style="margin:16px auto 0;max-width:24em">網址可能打錯，或頁面已經搬家。從下面兩個地方重新開始。</p>
+      <div class="hero__cta" style="margin-top:28px;justify-content:center">
+        <a class="btn btn--coral btn--lg btn--arrow" href="/">回首頁<span class="arr"><Icon name="arrow" /></span></a>
+        <a class="btn btn--lg" href="/courses/">看課程</a>
+      </div>
+    </div>
+  </section>
+</Base>

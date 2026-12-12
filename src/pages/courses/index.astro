@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Mascot from '../../components/Mascot.astro';
+import Head from '../../components/Head.astro';
+import Pic from '../../components/Pic.astro';
+import PageHead from '../../components/PageHead.astro';
+import Picker from '../../components/Picker.astro';
+import Book from '../../components/Book.astro';
+import type { ImgKey } from '../../data/img';
+import { site } from '../../data/site';
+import { stages, specials } from '../../data/courses';
+
+const listLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'OneClass 真人 Live 家教課程',
+  itemListElement: stages.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: `${s.name}線上一對一家教`,
+    url: `${site.url}/courses/${s.slug}/`,
+  })),
+};
+---
+
+<Base
+  page="courses"
+  title="課程總覽：國小、國中、高中線上一對一家教"
+  description="OneClass 真人 Live 家教的國小、國中、高中課程：學校進度、段考衝刺、會考與學測準備、線上寫作坊、自然探究課，全部線上進行。依孩子的學校版本與程度排課，首堂體驗課免費。"
+  crumbs={[{ name: '課程', href: '/courses/' }]}
+  jsonld={[listLd]}
+>
+  <PageHead
+    title="孩子幾年級，<br>就從那裡開始"
+    lead="每個階段卡關的地方不一樣。先選孩子的年級，看這個階段我們怎麼帶；不確定也沒關係，體驗課前顧問會先了解孩子的狀況。"
+    crumbs={[{ name: '課程' }]}
+  />
+
+  <section class="sec" style="padding-top:clamp(40px,5vw,64px)">
+    <div class="wrap">
+      <ul class="sg">
+        {stages.map((s, i) => (
+          <li data-rv={i * 100}>
+            <a class="card lift" href={`/courses/${s.slug}/`}>
+              <div class="sg__ph">
+                <Pic name={s.img as ImgKey} alt={s.imgAlt} w={760} />
+                <span class="tag tag--ink">{s.grades}</span>
+              </div>
+              <div class="sg__b">
+                <h2><Mascot name={s.mascot as 'lumi'} w={s.mascot === 'willow' ? 56 : 54} />{s.name}</h2>
+                <p><strong style="color:var(--ink)">{s.headline}。</strong>{s.promise}</p>
+                <div class="chips">{s.subjects.slice(0, 6).map((x) => <span class="tag">{x}</span>)}</div>
+                <span class="link-arrow">看{s.name}課程<Icon name="arrow" /></span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec--peach">
+    <div class="wrap">
+      <div class="row" style="align-items:center">
+        <div style="flex:1 1 380px" data-rv>
+          <h2 class="h2">還不確定要補什麼？<br />選兩下，先看我們怎麼帶</h2>
+          <p class="lead" style="margin-top:20px;max-width:26em">選孩子的年級和最想加強的科目，右邊會列出體驗課的帶法。體驗課就照這個方向上。</p>
+        </div>
+        <div style="flex:1.15 1 460px" data-rv="120">
+          <Picker>
+            <a class="btn btn--coral btn--lg btn--arrow btn--block" href="/trial/">預約這堂免費體驗課<span class="arr"><Icon name="arrow" /></span></a>
+          </Picker>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="specials" data-rail-wrap>
+    <div class="wrap">
+      <div class="head head--split" data-rv>
+        <div>
+          <h2 class="h2">一對一之外，<br />還有這些主題課</h2>
+        </div>
+        <div class="rail-nav">
+          <button class="rb" type="button" data-rail-go="-1" aria-label="往前看"><Icon name="back" /></button>
+          <button class="rb" type="button" data-rail-go="1" aria-label="往後看"><Icon name="arrow" /></button>
+        </div>
+      </div>
+      <ul class="rail" data-rail data-rv>
+        {specials.map((c) => (
+          <li class="card card--s">
+            <h3>{c.name}</h3>
+            <p>{c.text}</p>
+            <span class="tag">{c.tag}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Book uid="courses" title="先上一堂，<br>再決定要補哪一科" />
+</Base>

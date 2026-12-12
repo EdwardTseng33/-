@@ -1,0 +1,11 @@
+---
+import Scribble from './Scribble.astro';
+interface Props { title: string; lead?: string; center?: boolean; as?: 'h1' | 'h2'; id?: string }
+const { title, lead, center = false, as: Tag = 'h2', id } = Astro.props;
+---
+<div class:list={['head', { 'head--center': center }]} data-rv>
+  <Tag class={Tag === 'h1' ? 'h1' : 'h2'} id={id} set:html={title} />
+  <Scribble />
+  {lead && <p class="lead" style={center ? 'margin-inline:auto' : undefined}>{lead}</p>}
+  <slot />
+</div>

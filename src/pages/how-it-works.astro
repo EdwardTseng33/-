@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Head from '../components/Head.astro';
+import Pic from '../components/Pic.astro';
+import PageHead from '../components/PageHead.astro';
+import Moments from '../components/Moments.astro';
+import Trio from '../components/Trio.astro';
+import Report from '../components/Report.astro';
+import Book from '../components/Book.astro';
+import { gates, steps } from '../data/site';
+
+const kit = [
+  { shape: 'circle', title: '電腦或平板', text: '有鏡頭就可以。不用另外買設備。' },
+  { shape: 'square', title: '穩定的網路', text: '家裡的 Wi-Fi 就夠，出門在外用手機熱點也能上。' },
+  { shape: 'blob', title: '耳機麥克風', text: '讓孩子聽得清楚，也敢開口回答。' },
+];
+const howLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: '如何開始 OneClass 真人 Live 家教',
+  step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text })),
+};
+---
+
+<Base
+  page="how-it-works"
+  title="教學方式：一堂線上一對一家教怎麼上"
+  description="OneClass 一堂課怎麼上：老師用提問找出孩子卡住的那一步，換方法講到懂；授課老師、輔導老師、學習顧問三人分工，每堂課後提供學習報告給家長。"
+  crumbs={[{ name: '教學方式', href: '/how-it-works/' }]}
+  jsonld={[howLd]}
+>
+  <PageHead
+    title="不是講完就下課，<br>是孩子懂了才往下"
+    lead="大班課的進度跟著課表走。一對一的進度跟著孩子走：卡住就停、懂了就往前，課後把今天的狀況交到你手上。"
+    crumbs={[{ name: '教學方式' }]}
+  >
+    <div class="ph__vis photo photo--ink" data-rv="120">
+      <Pic name="seen" alt="筆電螢幕上的老師正在和孩子一對一上課" w={900} eager pos="60% 40%" />
+    </div>
+  </PageHead>
+
+  <section class="sec" id="lesson">
+    <div class="wrap">
+      <Head title="一堂課裡的<br>四個瞬間" lead="50 分鐘裡，最重要的不是老師講了多少，是這四件事有沒有發生。" />
+      <Moments />
+    </div>
+  </section>
+
+  <section class="sec sec--peach" id="report">
+    <div class="wrap row" style="align-items:center">
+      <div style="flex:1 1 380px;display:flex;justify-content:center" data-rv>
+        <Report />
+      </div>
+      <div style="flex:1 1 420px" data-rv="120">
+        <h2 class="h2">下課後，<br />報告送到你手機</h2>
+        <p class="lead" style="margin-top:20px;max-width:27em">問孩子「今天上得怎樣」，通常只會得到「還好」。這份報告替他回答。</p>
+        <ul class="checks" style="margin-top:22px;max-width:30em">
+          <li><Icon name="check" /><span><strong>今天學了什麼</strong>：上到哪個單元、練了哪些題型</span></li>
+          <li><Icon name="check" /><span><strong>哪裡還不穩</strong>：用孩子實際作答的狀況說明，不是一句「要多練習」</span></li>
+          <li><Icon name="check" /><span><strong>下一堂做什麼</strong>：老師的安排和回家要練的題目</span></li>
+        </ul>
+        <p class="small" style="margin-top:16px"><span class="tag tag--demo">示意</span>　報告欄位為版型示意，以實際產品為準。</p>
+      </div>
+    </div>
+  </section>
+
+  <Trio uid="team" />
+
+  <section class="sec sec--ink" id="gates">
+    <div class="wrap">
+      <Head title="老師要先過六關，<span class='keep'>才能教你的孩子</span>" lead="會念書不等於會教。每一關都在確認同一件事：這位老師能不能讓孩子聽懂。" />
+      <ol class="gates" data-rv="100">
+        {gates.map((g) => (
+          <li>
+            <h3>{g.name}</h3>
+            <p>{g.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p style="margin-top:36px" data-rv><a class="btn btn--white btn--arrow" href="/teachers/">認識老師<span class="arr"><Icon name="arrow" /></span></a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="kit">
+    <div class="wrap">
+      <Head title="上課只需要三樣東西" />
+      <ul class="kit">
+        {kit.map((k, i) => (
+          <li class="card card--s" data-rv={i * 90}>
+            <span class={`shape shape--${k.shape}`} aria-hidden="true" />
+            <h3>{k.title}</h3>
+            <p>{k.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec--peach2" id="steps">
+    <div class="wrap">
+      <Head title="4 個步驟，<span class='keep'>上到第一堂體驗課</span>" center />
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="card card--s" data-rv={i * 90}>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Book uid="how" />
+</Base>

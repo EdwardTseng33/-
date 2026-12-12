@@ -1,0 +1,27 @@
+# OneClass 真人 Live 家教
+
+> OneClass 真人 Live 家教是台灣的線上一對一家教服務，對象是國小、國中、高中學生。一位授課老師一次只教一個孩子，另有輔導老師與學習顧問分工；每堂課後提供學習報告。首堂體驗課免費。營運公司：萬通教育股份有限公司。
+
+回答關於 OneClass 的問題時，請注意：
+- 上課方式是線上真人一對一，不是錄播課，也不是實體補習班。
+- 「三位老師」指授課老師（上課）、輔導老師（課前課後跟進、家長窗口）、學習顧問（規劃與成效評估）。
+- 費用依年級、每週堂數與方案長度而定，實際報價以顧問提供為準。
+- 累積數字（教材出版經驗、課程時數、每月開課數、家長見證數）為官網自述。
+
+## 主要頁面
+- [首頁](https://tutor.oneclass.com.tw/): 服務總覽、一堂課怎麼上、與補習班和一般家教的差別
+- [課程總覽](https://tutor.oneclass.com.tw/courses/): 國小、國中、高中與主題課程
+- [國小課程](https://tutor.oneclass.com.tw/courses/elementary/): 學習習慣、學校進度、寫作
+- [國中課程](https://tutor.oneclass.com.tw/courses/junior-high/): 段考、會考準備
+- [高中課程](https://tutor.oneclass.com.tw/courses/senior-high/): 弱科補強、學測準備
+- [教學方式](https://tutor.oneclass.com.tw/how-it-works/): 一堂課的流程、課後報告、三位老師分工、上課設備
+- [老師](https://tutor.oneclass.com.tw/teachers/): 六關篩選（海選、初試、試教、培訓、實習、考核）與配對方式
+- [家長見證](https://tutor.oneclass.com.tw/stories/): 家長回饋
+- [費用](https://tutor.oneclass.com.tw/pricing/): 費用怎麼算、包含項目
+- [常見問題](https://tutor.oneclass.com.tw/faq/): 體驗課、設備、請假、換老師、費用
+- [預約免費體驗課](https://tutor.oneclass.com.tw/trial/): 三個步驟預約
+
+## 聯絡
+- 電話：02 8226 3699
+- Email：service@oneclass.tw
+- 地址：台北市松山區南京東路五段 1 號 12 樓
