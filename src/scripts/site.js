@@ -203,7 +203,7 @@ function validate(form) {
   let ok = true;
   $$('[data-req]', form).forEach((inp) => {
     const v = inp.value.trim();
-    const bad = inp.dataset.req === 'phone' ? !/^0\d{1,2}[-\s]?\d{3,4}[-\s]?\d{3,4}$/.test(v) : v.length < 1;
+    const bad = inp.dataset.req === 'phone' ? !/^0\d{8,9}$/.test(v.replace(/[\s\-()]/g, '')) : v.length < 1;
     inp.setAttribute('aria-invalid', String(bad));
     const err = $('#' + inp.getAttribute('aria-describedby'));
     if (err) err.hidden = !bad;

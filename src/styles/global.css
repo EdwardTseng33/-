@@ -4470,3 +4470,15 @@ img[style*='--pos'] {
 .done {
   scroll-margin-top: 48px;
 }
+
+/* 三位老師：三個面板疊在同一格，容器取最高者，切換時下方不跳動 */
+.js .trio__card {
+  display: grid;
+}
+.js .trio__panel {
+  grid-area: 1 / 1;
+}
+.js .trio__panel[hidden] {
+  display: block !important;
+  visibility: hidden;
+}
