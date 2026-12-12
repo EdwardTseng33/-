@@ -213,7 +213,9 @@ h1, h2, h3 { word-break: keep-all; overflow-wrap: anywhere; font-weight: 900; li
 .try svg { width: 44px; height: 20px; }
 
 /* ---------- 下課：報告 ---------- */
-.ch.end .ch__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+@media (min-width: 981px) {
+  .ch.end .ch__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+}
 .end h2 { font-size: clamp(38px, 5vw, 76px); }
 .checks { margin-top: 22px; display: grid; gap: 10px; }
 .checks li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; }
@@ -389,9 +391,11 @@ h1, h2, h3 { word-break: keep-all; overflow-wrap: anywhere; font-weight: 900; li
   .js .still img { scale: 1; }
   .js .phone .bar i::before { transform: none; }
   .js .board__math div { clip-path: none; }
-  .mq { width: auto; flex-wrap: wrap; row-gap: 8px; }
+  .mq { width: auto; display: block; padding-inline: var(--gut); max-width: calc(var(--wrap) + var(--gut) * 2); margin-inline: auto; }
   .mq .dup { display: none; }
-  .mq p { white-space: normal; }
+  .mq p { display: block; white-space: normal; margin: 0 0 18px; padding-left: 26px; position: relative; }
+  .mq p::before { position: absolute; left: 0; top: 0.62em; }
+  .mq cite { display: block; margin-top: 2px; }
   .relay::after { display: none; }
 }
 .is-board .glow, .is-board .hud { display: none; }
@@ -402,9 +406,11 @@ h1, h2, h3 { word-break: keep-all; overflow-wrap: anywhere; font-weight: 900; li
 .is-board .still { clip-path: none; }
 .is-board .still img { scale: 1; }
 .is-board .phone .bar i::before { transform: none; }
-.is-board .mq { width: auto; flex-wrap: wrap; row-gap: 8px; }
+.is-board .mq { width: auto; display: block; padding-inline: var(--gut); max-width: calc(var(--wrap) + var(--gut) * 2); margin-inline: auto; }
 .is-board .mq .dup { display: none; }
-.is-board .mq p { white-space: normal; }
+.is-board .mq p { display: block; white-space: normal; margin: 0 0 18px; padding-left: 26px; position: relative; }
+.is-board .mq p::before { position: absolute; left: 0; top: 0.62em; }
+.is-board .mq cite { display: block; margin-top: 2px; }
 .is-board .relay::after { display: none; }
 </style>
 </head>
