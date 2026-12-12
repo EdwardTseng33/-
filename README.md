@@ -61,7 +61,7 @@ src/
 public/         robots.txt、sitemap.xml、llms.txt、og.jpg、角色分件圖
 scripts/        build-preview.mjs、qa/（截圖與點擊檢查）
 docs/           motion-research.md：動態設計研究與對照表
-.claude/skills/ oneclass-web-craft：設計做法、12 項檢查表
+.claude/skills/ oneclass-web-craft：設計做法、14 項檢查表
 ```
 
 ## 設計語言
